@@ -219,7 +219,7 @@ User → https://system.estv.fr
 |---------|-----|------------|------------|----------|
 | rust-exporter | 1m | 15MB | 25MB | Negligible |
 | Caddy (host) | 1m | <10MB | 20MB | Negligible |
-| **Total** | ~2m | ~25MB | ~45MB | — |
+| **Total** | ~2m | ~25MB | ~45MB |  |
 
 **Comparison to Previous Stack**:
 - Before: rust-exporter (15MB) + VictoriaMetrics (100MB) + Grafana (80MB) = **~195MB**

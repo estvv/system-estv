@@ -104,7 +104,7 @@ All network interfaces are aggregated into single RX/TX values.
 - **Framework**: Vanilla JavaScript (no build step)
 - **Styling**: Tailwind CSS via CDN (glassmorphism dark theme)
 - **Charts**: Chart.js via CDN (line charts for system/network)
-- **Polling**: `setInterval(fetchMetrics, 2000)` — matches backend collection interval
+- **Polling**: `setInterval(fetchMetrics, 2000)`  matches backend collection interval
 - **Responsive**: Works on mobile/tablet/desktop
 
 ## 10. Deployment

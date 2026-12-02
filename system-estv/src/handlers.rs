@@ -33,8 +33,13 @@ pub async fn api_metrics(State(state): State<Arc<AppState>>) -> impl IntoRespons
     (StatusCode::OK, Json(response))
 }
 
+// `commit`: the deployed version, so a deploy can check itself.
 pub async fn health() -> impl IntoResponse {
-    StatusCode::OK
+    let commit = std::env::var("APP_COMMIT").ok().filter(|c| !c.is_empty()).unwrap_or_else(|| "dev".into());
+    (
+        [(header::CONTENT_TYPE, "application/json")],
+        format!("{{\"status\":\"ok\",\"commit\":\"{}\"}}", commit.replace('"', "")),
+    )
 }
 
 pub async fn version_json() -> impl IntoResponse {

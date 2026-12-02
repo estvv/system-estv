@@ -2,7 +2,11 @@ services:
   system-estv:
     build:
       context: ./system-estv
+      args:
+        GIT_HASH: ${APP_COMMIT:-unknown}
     container_name: system-estv
+    environment:
+      - APP_COMMIT=${APP_COMMIT:-}
     restart: unless-stopped
     expose:
       - "8080"
@@ -11,6 +15,8 @@ services:
       - /sys:/sys:ro
     networks:
       - caddy_net
+    security_opt:
+      - no-new-privileges:true
 
 networks:
   caddy_net:

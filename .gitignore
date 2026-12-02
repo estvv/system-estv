@@ -1,22 +1,33 @@
+# >>> estv: shared block, edit it in vps-manager-estv/templates/gitignore
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+/data/
+/backups/
+/Makefile
+docker-compose.override.yml
+.DS_Store
+.vscode/
+.idea/
+# <<< estv
+
+# Project
 # Rust
 target/
 Cargo.lock
 
 # Environment
-.env
 .env.local
 
 # IDE
-.idea/
-.vscode/
 *.swp
 *.swo
 
 # OS
-.DS_Store
 Thumbs.db
 
 # Docker volumes (if bind mounts used)
-data/
-
-Makefile

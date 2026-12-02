@@ -1,4 +1,4 @@
-FROM rust:1.82-alpine AS builder
+FROM rust:1-alpine AS builder
 
 RUN apk add --no-cache musl-dev
 
@@ -7,7 +7,7 @@ ENV GIT_HASH=$GIT_HASH
 
 WORKDIR /app
 
-COPY Cargo.toml ./
+COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 COPY static ./static
 
